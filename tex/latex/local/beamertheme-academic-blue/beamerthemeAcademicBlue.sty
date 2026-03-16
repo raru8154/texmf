@@ -1,0 +1,85 @@
+\ProvidesPackage{beamerthemeAcademicBlue}
+
+\mode<presentation>
+
+% --- パッケージの読み込み ---
+\RequirePackage{tikz}
+\usetikzlibrary{shapes.callouts, positioning, calc, shadows}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+\RequirePackage{amssymb} % 〇✕記号用
+
+% --- フォント設定（全体をゴシック体に固定） ---
+\renewcommand{\kanjifamilydefault}{\gtdefault}
+\renewcommand{\familydefault}{\sfdefault}
+\usefonttheme{professionalfonts}
+
+% --- 色の定義（爽やかなロイヤルブルー） ---
+\definecolor{AcademicBlue}{RGB}{30, 100, 180}
+\definecolor{AccentOrange}{RGB}{255, 120, 0}
+\definecolor{TextBlack}{RGB}{40, 40, 40}
+\definecolor{ProGreen}{RGB}{0, 150, 80}  % 〇用（少し落ち着いた緑）
+\definecolor{ConRed}{RGB}{200, 30, 30}   % ✕用
+
+% --- 基本カラー設定 ---
+\setbeamercolor{normal text}{fg=TextBlack}
+\setbeamercolor{structure}{fg=AcademicBlue}
+
+% --- ナビゲーションシンボルを消去 ---
+\setbeamertemplate{navigation symbols}{}
+
+% --- フレームタイトル（ヘッダー）と余白の調整 ---
+\setbeamercolor{frametitle}{bg=AcademicBlue, fg=white}
+\setbeamertemplate{frametitle}{
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=3.5ex,dp=1.2ex]{frametitle}
+    \hspace*{1.5ex}\insertframetitle\hfill\insertframenumber\hspace*{2ex}
+  \end{beamercolorbox}
+  \vspace{-1.2ex} % タイトルバー直下の隙間を詰める
+}
+
+% --- 箇条書き（Itemize）の設定 ---
+\setbeamertemplate{itemize item}{\color{AcademicBlue}$\blacktriangleright$}
+\setbeamertemplate{itemize subitem}{\color{AcademicBlue}$\bullet$}
+\setlength{\leftmargini}{1.5em}
+\setlength{\leftmarginii}{1.5em}
+
+% 〇と✕の箱の幅を 1.5em から 1em（全角ジャスト）に戻す
+\newcommand{\proitem}{\item[{\makebox[1em][c]{\textcolor{blue}{\textbf{〇}}}}]}
+\newcommand{\conitem}{\item[{\makebox[1em][c]{\textcolor{red}{\Large \raisebox{0.1ex}{${\times}$}}}}]}
+% --- カスタムコマンド ---
+
+% 1. 強調文字（オレンジ）
+\newcommand{\hl}[1]{\textcolor{AccentOrange}{\textbf{#1}}}
+
+% 2. 定理・解説用角丸ブロック（上部マージンを少し削減）
+\newtcolorbox{theorembox}[1][]{
+  enhanced,
+  before skip=1mm, % ブロック上の余白を詰める
+  colback=white,
+  colframe=AcademicBlue,
+  boxrule=1pt,
+  arc=2mm,
+  fonttitle=\bfseries,
+  coltitle=AcademicBlue,
+  attach boxed title to top left={xshift=5mm, yshift=-2.5mm},
+  boxed title style={colback=white, colframe=white, bottom=0pt, top=0pt},
+  title=#1
+}
+
+% 引数 [#1] で背景色を指定できるように変更（デフォルトは AccentOrange）
+\tikzset{
+  basecallout/.style={
+    rectangle callout,
+    rounded corners,
+    fill=#1,
+    text=white,
+    font=\sffamily\bfseries,
+    align=center,
+    inner sep=1.5ex,
+    drop shadow={opacity=0.2}
+  },
+  basecallout/.default=AccentOrange
+}
+
+\mode<all>

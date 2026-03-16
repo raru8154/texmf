@@ -1,0 +1,111 @@
+\ProvidesPackage{beamerthemeCasualGreen}
+\RequirePackage{tikz}
+\usetikzlibrary{shapes.callouts} % 吹き出し用のライブラリを追加
+\RequirePackage{tcolorbox}
+\tcbuselibrary{skins}
+\mode<presentation>
+\usefonttheme{professionalfonts}
+
+% ==========================================
+% ピッチデッキ風のカジュアル・モダン設定
+% ==========================================
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+
+\definecolor{MainDark}{RGB}{44, 62, 80}
+\definecolor{AccentTeal}{RGB}{26, 188, 156}
+
+\setbeamercolor{normal text}{fg=MainDark}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{title}{fg=MainDark}
+\setbeamercolor{itemize item}{fg=AccentTeal}
+\setbeamercolor{itemize subitem}{fg=AccentTeal}
+
+\renewcommand{\kanjifamilydefault}{\gtdefault}
+\renewcommand{\familydefault}{\sfdefault}
+
+\setbeamerfont{title}{size=\huge, series=\bfseries}
+\setbeamerfont{frametitle}{size=\LARGE, series=\bfseries}
+
+\setbeamertemplate{itemize item}{\rule[0.3ex]{0.6ex}{0.6ex}}
+\setbeamertemplate{itemize subitem}{--}
+
+% 箇条書きの行間設定
+\addtobeamertemplate{itemize/enumerate body begin}{}{\setlength{\itemsep}{0.6em}}
+\addtobeamertemplate{itemize/enumerate subbody begin}{}{\vspace{0.3em}\setlength{\itemsep}{0.4em}}
+\addtobeamertemplate{itemize/enumerate subbody end}{}{\vspace{0.3em}}
+
+% ブロックの基本スタイルを定義
+\newtcolorbox{borderblock}[1][]{
+  enhanced,
+  colback=white,
+  colframe=AccentTeal,
+  coltitle=AccentTeal,
+  fonttitle=\bfseries,
+  attach boxed title to top left={xshift=3mm, yshift=-2mm},
+  boxed title style={colback=white, colframe=white},
+  title=#1,
+  arc=2mm,
+  boxrule=1pt,
+  before skip=1ex
+}
+
+% 吹き出しの基本スタイルを定義
+\tikzset{
+  greencallout/.style={
+  rectangle callout,
+  fill=AccentTeal, % テーマで定義した緑系の色（必要に応じて変更してください）
+  text=white,      % 文字色は白
+  rounded corners=1ex, % 角の丸み
+  inner sep=1.5ex,     % 内側の余白
+  font=\bfseries,      % 太字
+  align=left,          % 左揃え（複数行対応のため）
+  callout relative pointer={#1} % 吹き出しの「しっぽ」の向きを変数化
+  }
+}
+
+% 〇と✕の箱の幅を 1.5em から 1em（全角ジャスト）に戻す
+\newcommand{\proitem}{\item[{\makebox[1em][c]{\textcolor{AccentTeal}{\textbf{〇}}}}]}
+\newcommand{\conitem}{\item[{\makebox[1em][c]{\textcolor{red}{\Large \raisebox{0.1ex}{${\times}$}}}}]}
+
+% 1階層目の箇条書きの左インデント（箱が溢れないように1.2em～1.5emの間で調整）
+\setlength{\leftmargini}{1.5em}
+
+% 文字の強調表示コマンド
+\newcommand{\hl}[2][AccentTeal]{\textcolor{#1}{\textbf{#2}}}
+
+% ==========================================
+% カスタムレイアウト
+% ==========================================
+\setbeamertemplate{title page}{
+  \vspace{3em}
+  {\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle\par}
+  \vspace{0.5em}
+  {\color{AccentTeal}\rule{\textwidth}{2pt}\par}
+  \vspace{2em}
+  {\large \insertauthor\par}
+  \vspace{1em}
+  {\small \insertdate\par}
+}
+
+\setbeamertemplate{frametitle}{
+  \vspace{0.5ex} % タイトル上部の余白
+  \insertframetitle\par
+  \vspace{-1.0ex} % ★タイトルと下線の間（前回-1exから緩和）
+  \makebox[\textwidth][c]{\color{AccentTeal}\rule{\dimexpr\textwidth+0.6cm\relax}{1pt}}\par
+  \vspace{-0.8ex} % ★下線とスライド本文の間（前回-1.5exから緩和して少しゆとりを持たせる）
+}
+
+\setbeamertemplate{footline}{
+  \ifnum\inserttotalframenumber>0
+    \begin{beamercolorbox}[wd=\paperwidth,ht=2ex,dp=1ex,right]{}%
+      {\color{AccentTeal}\small\textbf{\insertframenumber{} / \inserttotalframenumber}} \hspace*{2em}
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=\paperwidth,ht=3pt,dp=0pt]{}%
+      \color{AccentTeal}\rule{\dimexpr\paperwidth*\insertframenumber/\inserttotalframenumber\relax}{3pt}%
+    \end{beamercolorbox}%
+  \fi
+}
+
+\mode<all>
