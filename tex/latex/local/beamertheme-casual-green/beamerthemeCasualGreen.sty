@@ -36,7 +36,7 @@
 \addtobeamertemplate{itemize/enumerate subbody begin}{}{\vspace{0.3em}\setlength{\itemsep}{0.4em}}
 \addtobeamertemplate{itemize/enumerate subbody end}{}{\vspace{0.3em}}
 
-% ブロックの基本スタイルを定義
+% ボックスのスタイルを定義
 \newtcolorbox{borderblock}[1][]{
   enhanced,
   colback=white,
@@ -45,10 +45,12 @@
   fonttitle=\bfseries,
   attach boxed title to top left={xshift=3mm, yshift=-2mm},
   boxed title style={colback=white, colframe=white},
-  title=#1,
   arc=2mm,
   boxrule=1pt,
-  before skip=1ex
+  boxsep=1.5mm,
+  top=1.5mm,
+  bottom=1.5mm,
+  #1
 }
 
 % 吹き出しの基本スタイルを定義
